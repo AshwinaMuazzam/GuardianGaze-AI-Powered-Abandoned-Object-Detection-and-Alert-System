@@ -15,7 +15,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 | **Institution** | Kohat University of Science & Technology — Institute of Computing |
 | **Program** | BSCS Final Year Project (FYP) |
 | **Supervisor** | Dr Samina Amin (Lecturer, Institute of Computing) |
-| **Team** | Ashwina Muazzam, Faatimah Bibi, Komal Waheed Anwar |
+| **Team** | Ashwina Muazzam, Faatimah Bibi|
 
 ---
 
