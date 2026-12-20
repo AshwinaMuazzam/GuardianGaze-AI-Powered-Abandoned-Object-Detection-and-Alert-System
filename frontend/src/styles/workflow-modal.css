@@ -1,0 +1,129 @@
+/* "See How It Works" pop-up */
+
+:where(button.gg-btn) {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.gg-wf {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(16, 20, 13, 0.74);
+  backdrop-filter: blur(6px);
+  animation: gg-wf-fade 0.2s ease-out;
+}
+
+.gg-wf__panel {
+  position: relative;
+  width: min(1500px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 32px 22px 26px;
+  border-radius: var(--radius-l);
+  background: #20271b;
+  color: #f4f6f0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  animation: gg-wf-pop 0.24s ease-out;
+}
+
+@media (width >= 768px) {
+  .gg-wf {
+    padding: 28px;
+  }
+  .gg-wf__panel {
+    max-height: calc(100dvh - 56px);
+    padding: 48px 56px 40px;
+  }
+}
+
+.gg-wf__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(244, 246, 240, 0.3);
+  border-radius: 50%;
+  background: transparent;
+  color: #f4f6f0;
+  font-size: 20px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.gg-wf__close:hover,
+.gg-wf__close:focus-visible {
+  background: rgba(244, 246, 240, 0.14);
+}
+
+.gg-wf__head {
+  display: grid;
+  gap: 18px 48px;
+  margin-bottom: 24px;
+  padding-right: 56px;
+}
+
+@media (width >= 1000px) {
+  .gg-wf__head {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+  }
+}
+
+.gg-wf__kicker {
+  font: 300 clamp(18px, 2vw, 26px) / 1.2 var(--font-accent);
+  color: #9fb57f;
+}
+
+.gg-wf__title {
+  margin: 6px 0 0;
+  font: 500 clamp(36px, 5.5vw, 76px) / 1.02 var(--font-accent);
+  letter-spacing: -0.02em;
+  color: #f4f6f0;
+}
+
+.gg-wf__lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #bac6b3;
+}
+
+@keyframes gg-wf-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gg-wf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-wf,
+  .gg-wf__panel {
+    animation: none;
+  }
+}
