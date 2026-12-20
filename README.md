@@ -181,7 +181,7 @@ The FYP prototype is designed around a **pretrained YOLO** model. Custom trainin
 
 ### Language
 
-- **Python only** — training uses the Ultralytics YOLOv8 training API and related Python tooling.
+- **Python only** — training uses the Ultralytics YOLO training API and related Python tooling.
 
 ### When You Might Train
 
@@ -209,7 +209,7 @@ The FYP prototype is designed around a **pretrained YOLO** model. Custom trainin
 
 ### Can You Train Freely on Google Colab?
 
-**Yes.** You can train or fine-tune YOLOv8 on **Google Colab Free** without paying, using a free GPU (commonly a T4) and a Colab notebook with Ultralytics installed.
+**Yes.** You can train or fine-tune YOLO on **Google Colab Free** without paying, using a free GPU (commonly a T4) and a Colab notebook with Ultralytics installed.
 
 | Aspect | Free Colab notes |
 |--------|------------------|
