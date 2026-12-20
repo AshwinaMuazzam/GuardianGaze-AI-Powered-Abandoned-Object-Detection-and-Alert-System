@@ -108,7 +108,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 
 ### In Scope
 
-- Detection and tracking pipeline for people and common unattended-object classes (bags, backpacks, suitcases, boxes) using a **pretrained YOLOv8** model
+- Detection and tracking pipeline for people and common unattended-object classes (bags, backpacks, suitcases, boxes) using a **pretrained YOLO** model
 - Abandonment-timing algorithm with a configurable threshold per camera/location
 - React-based web dashboard: live monitoring, real-time alerts, alert management, camera/location administration, and incident reports
 - Role-based access for Admin and Security Officer
@@ -117,7 +117,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 ### Out of Scope
 
 - Physical integration with real CCTV hardware/networks
-- **Custom model training or building a new object-detection architecture from scratch** (the FYP uses pretrained YOLOv8; custom training is optional guidance only — see below)
+- **Custom model training or building a new object-detection architecture from scratch** (the FYP uses pretrained YOLO; custom training is optional guidance only — see below)
 - Facial recognition or person re-identification across separate camera feeds
 - Mobile application development
 - Large-scale, multi-site cloud deployment
@@ -138,7 +138,7 @@ flowchart LR
 ```
 
 1. Ingest video from an uploaded file, looped clip, or webcam.
-2. **YOLOv8** detects people and portable objects in each frame.
+2. **YOLO** detects people and portable objects in each frame.
 3. **ByteTrack** tracks entities across frames and associates objects with the person who carried them.
 4. When an object becomes separated and remains **stationary** beyond a configurable time threshold, an alert is raised.
 5. The **FastAPI** backend stores incident data and pushes the alert (camera, location, object type, timestamp, snapshot) to the **React** dashboard over **WebSockets**.
@@ -168,7 +168,7 @@ and **Settings** in the dashboard. Each camera's live page is `/{username}/dashb
 ## Project Objectives
 
 1. Design a web-based architecture that integrates a computer-vision pipeline with a real-time alerting dashboard.
-2. Develop object detection and multi-object tracking using YOLOv8 and ByteTrack for people and portable objects.
+2. Develop object detection and multi-object tracking using YOLO and ByteTrack for people and portable objects.
 3. Implement an abandonment-detection algorithm with a configurable unattended-time threshold.
 4. Integrate a real-time alert pipeline (REST API + WebSockets) that delivers alerts with camera, location, object type, and snapshot data.
 5. Evaluate detection accuracy, alert latency, and false-alarm rate using self-recorded test videos and simulated abandonment scenarios.
@@ -177,7 +177,7 @@ and **Settings** in the dashboard. Each camera's live page is `/{username}/dashb
 
 ## Optional: Training a Custom / New Model
 
-The FYP prototype is designed around a **pretrained YOLOv8** model. Custom training is **not required** for the core system and is listed as out of scope for the FYP. The notes below apply only if you later want to fine-tune or train a model on your own data (e.g. campus-specific scenes, better accuracy, or custom object classes).
+The FYP prototype is designed around a **pretrained YOLO** model. Custom training is **not required** for the core system and is listed as out of scope for the FYP. The notes below apply only if you later want to fine-tune or train a model on your own data (e.g. campus-specific scenes, better accuracy, or custom object classes).
 
 ### Language
 
@@ -217,7 +217,7 @@ The FYP prototype is designed around a **pretrained YOLOv8** model. Custom train
 | **GPU** | Free GPU access is available but not always guaranteed (queues / availability) |
 | **Session limits** | Sessions can disconnect after idle time or hit runtime limits (on the order of ~12 hours); long training may need restarts |
 | **Storage** | Runtime storage is temporary — keep datasets and checkpoints on **Google Drive** (or re-upload each session) |
-| **Workflow** | Upload or mount your labeled dataset → install Ultralytics → train YOLOv8 → download the best weights (`.pt`) for use in GuardianGaze |
+| **Workflow** | Upload or mount your labeled dataset → install Ultralytics → train YOLO → download the best weights (`.pt`) for use in GuardianGaze |
 
 **Bottom line:** Custom training can be done **freely on Google Colab** for a small/medium labeled dataset, with free-tier limits (timeouts, GPU availability, ephemeral disk). No paid cloud is required for typical student fine-tuning, but a local GPU or Colab Pro can make longer runs more convenient.
 
@@ -228,7 +228,7 @@ The FYP prototype is designed around a **pretrained YOLOv8** model. Custom train
 | Challenge | Mitigation |
 |-----------|------------|
 | No access to real CCTV infrastructure | Simulate cameras with recorded video and webcam; keep the pipeline ready for future RTSP/CCTV feeds |
-| Real-time performance without GPU | Use YOLOv8n/s, reduce frame rate, optimize inference |
+| Real-time performance without GPU | Use YOLOn/s, reduce frame rate, optimize inference |
 | False positives / negatives | Tune confidence thresholds, rely on tracking to smooth misses, support False Alarm labeling for evaluation |
 | Limited FYP time and team size | Prefer pretrained models, Agile sprints, prioritize detection → alert before secondary analytics |
 
@@ -240,7 +240,7 @@ The FYP prototype is designed around a **pretrained YOLOv8** model. Custom train
 |-------|-------|--------|
 | Requirement analysis & system design | 1–2 | Architecture, requirements, design |
 | React dashboard UI | 3–5 | Monitoring, alerts, admin views |
-| Detection, tracking & abandonment logic | 6–9 | YOLOv8, ByteTrack, timing algorithm |
+| Detection, tracking & abandonment logic | 6–9 | YOLO, ByteTrack, timing algorithm |
 | Backend API, database & alert integration | 10–12 | FastAPI, DB, WebSockets |
 | Testing & debugging | 13–14 | Fixes and stability |
 | Evaluation | 15 | Accuracy, latency, false-alarm rate |
