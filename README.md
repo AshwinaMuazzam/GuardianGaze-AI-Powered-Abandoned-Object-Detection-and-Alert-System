@@ -23,7 +23,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 
 | Language | Role in the project |
 |----------|---------------------|
-| **Python** | Backend API, AI detection/tracking pipeline, OpenCV video handling, Ultralytics YOLOv8, ByteTrack |
+| **Python** | Backend API, AI detection/tracking pipeline, OpenCV video handling, Ultralytics YOLO, ByteTrack |
 | **JavaScript / TypeScript** | React (Vite) frontend dashboard |
 | **SQL** | Database schemas and queries (PostgreSQL / SQLite) |
 | **CSS** (via Tailwind) | Styling the web dashboard |
@@ -36,7 +36,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 |----------|--------------------|
 | **Frontend** | React (Vite) + Tailwind CSS |
 | **Backend / API** | Python, FastAPI |
-| **Computer Vision** | YOLOv8 (Ultralytics) for detection, ByteTrack for multi-object tracking, OpenCV for video handling |
+| **Computer Vision** | YOLO(Ultralytics) for detection, ByteTrack for multi-object tracking, OpenCV for video handling |
 | **Real-Time Communication** | WebSockets (FastAPI native support) |
 | **Database** | PostgreSQL (production-style use); SQLite for local development |
 | **Authentication** | JWT-based role authentication (Admin, Security Officer) |
@@ -53,7 +53,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 
 - A standard PC or laptop for development and demonstration
 - **GPU recommended** for smoother real-time inference (especially detection + tracking on video)
-- Without a dedicated GPU: use a lightweight YOLOv8 variant (e.g. **YOLOv8n** or **YOLOv8s**), process at a reduced frame rate, and optimize inference for available hardware
+- Without a dedicated GPU: use a lightweight YOLO variant , process at a reduced frame rate, and optimize inference for available hardware
 
 ### Software / Runtime
 
@@ -79,7 +79,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 
 ### Core Python / Frontend Libraries (High Level)
 
-- **Ultralytics** (YOLOv8)
+- **Ultralytics** (YOLO)
 - **OpenCV**
 - **FastAPI** (+ WebSockets)
 - **React**, **Vite**, **Tailwind CSS**, **Recharts**
@@ -128,7 +128,7 @@ Public buildings such as universities, airports, hospitals, and shopping malls r
 
 ```mermaid
 flowchart LR
-  videoIn[VideoSource] --> yolo[YOLOv8Detection]
+  videoIn[VideoSource] --> yolo[YOLO-Detection]
   yolo --> track[ByteTrack]
   track --> abandon[AbandonmentAlgorithm]
   abandon --> api[FastAPIBackend]
