@@ -1,0 +1,135 @@
+/* Alerts page */
+
+.gg-alerts__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.gg-alerts__chip {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--st-muted);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 500 14px/1.2 var(--font-accent);
+  cursor: pointer;
+}
+
+.gg-alerts__chip[aria-pressed='true'] {
+  background: var(--t-bright, currentColor);
+  color: var(--base);
+  border-color: transparent;
+}
+
+.gg-alerts__chip span {
+  margin-left: 6px;
+  opacity: 0.7;
+}
+
+.gg-alerts__toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--t-muted);
+}
+
+.gg-alerts__card {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (width >= 800px) {
+  .gg-alerts__card {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+}
+
+.gg-alerts__thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--st-muted);
+  font-size: 13px;
+  color: var(--t-muted);
+  text-align: center;
+}
+
+.gg-alerts__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gg-alerts__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gg-alerts__title {
+  font: 500 18px/1.3 var(--font-accent);
+}
+
+.gg-alerts__test {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--st-muted);
+  border-radius: 999px;
+  font: 500 11px/1.5 var(--font-accent);
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+.gg-alerts__meta {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--t-muted);
+}
+
+.gg-alerts__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.gg-alerts__note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.gg-alerts__note .gg-dash__input {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.gg-alerts__history {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--st-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--t-muted);
+}
+
+.gg-alerts__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
