@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Figtree', sans-serif;
+  /* Olive / sage palette shared with the marketing site (src/styles/site.css). */
+  --color-ink: #20271b;
+  --color-slate-mist: #e6ebe1;
+  --color-fog: #f4f6f0;
+  --color-signal: #4a5842;
+  --color-signal-deep: #20271b;
+  --color-sage: #9fb57f;
+  --color-amber-watch: #c47a12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply m-0 min-h-screen bg-fog font-sans text-ink antialiased;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@keyframes splash-fade-out {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.splash-fade {
+  animation: splash-fade-out 3s ease-in-out forwards;
+}
+
+.splash-title {
+  animation: splash-rise 0.7s ease-out both;
+}
