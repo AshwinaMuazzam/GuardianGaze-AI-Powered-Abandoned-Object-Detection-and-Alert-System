@@ -1,0 +1,10 @@
+# ByteTrack tuned for bags: YOLOv8 often scores backpacks / handbags / suitcases at
+# 0.15-0.35, below the stock 0.25 "start a track" threshold, so they never got a box.
+# Per-class confidence filtering happens afterwards in app/detector.py.
+tracker_type: bytetrack
+track_high_thresh: 0.15 # first-stage match threshold
+track_low_thresh: 0.05 # second-stage (low score) matches, keeps weak bags tracked
+new_track_thresh: 0.15 # start a new track at this score
+track_buffer: 60 # frames a lost track is kept, so a flickering bag keeps its ID (and its timer)
+match_thresh: 0.8
+fuse_score: True
